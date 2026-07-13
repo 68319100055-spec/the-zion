@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เมนูและสั่งซื้อ - โคตรฟิน หมูกระทะ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        body {
+            background-color: #0f0f0f;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        /* NAVBAR (ดีไซน์เดิมเพื่อให้เชื่อมต่อกันอย่างไร้รอยต่อ) */
+        .navbar {
+            background-color: #1a1a1a;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #ff5722;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            color: #ff5722;
+            font-size: 26px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .logo span { color: #ffb300; }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active { color: #ff5722; font-weight: 600; }
+
+        /* HEADER */
+        .page-header {
+            text-align: center;
+            padding: 40px 20px;
+            background: #1a1a1a;
+            border-bottom: 1px solid #222;
+        }
+
+        .page-header h1 { color: #ffb300; font-size: 32px; }
+
+        /* MAIN LAYOUT (แบ่งเป็นฝั่งเมนู และ ฝั่งตะกร้าสินค้า) */
+        .main-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* ฝั่งรายการเมนู */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .menu-item {
+            background: #1a1a1a;
+            border: 1px solid #222;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: 0.3s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            border-color: #ff5722;
+        }
+
+        .menu-img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            background: #333;
+        }
+
+        .menu-info {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .menu-name { font-size: 18px; font-weight: 600; color: #fff; margin-bottom: 5px; }
+        .menu-desc { font-size: 13px; color: #aaa; margin-bottom: 15px; flex-grow: 1; }
+        
+        .menu-action {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-price { color: #ffb300; font-size: 20px; font-weight: 700; }
+        
+        .btn-add {
+            background: #ff5722;
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .btn-add:hover { background: #e64400; }
+
+        /* ฝั่งตะกร้าสินค้าและฟอร์มสั่งซื้อ (Sticky ติดหน้าจอเวลารูด) */
+        .cart-sidebar {
+            background: #1a1a1a;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #222;
+            height: fit-content;
+            position: sticky;
+            top: 90px;
+        }
+
+        .cart-sidebar h2 {
+            font-size: 22px;
+            color: #ff5722;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+        }
+
+        .cart-items-list {
+            list-style: none;
+            margin-bottom: 20px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px dashed #333;
+        }
+
+        .cart-item .remove-btn {
+            color: #ff3333;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        .cart-total {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffb300;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            padding-top: 10px;
+            border-top: 2px solid #333;
+        }
+
+        /* ฟอร์มข้อมูลจัดส่ง */
+        .order-form h3 { font-size: 16px; margin-bottom: 10px; color: #ccc; }
+        .form-group { margin-bottom: 12px; }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            background: #2a2a2a;
+            border: 1px solid #404040;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 14px;
+        }
+        .form-group input:focus, .form-group textarea:focus { border-color: #ff5722; outline: none; }
+
+        .btn-checkout {
+            background: #ffb300;
+            color: #111;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 6px;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-checkout:hover { background: #ffa000; }
+
+        /* RESPONSIVE (รองรับมือถือ) */
+        @media (max-width: 992px) {
+            .main-container { grid-template-columns: 1fr; }
+            .cart-sidebar { position: static; }
+            .nav-container { flex-direction: column; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">หงัน<span>หมูกระทะ</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">หน้าแรก</a></li>
+                <li><a href="menu.html" class="active">เมนูและสั่งซื้อ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HEADER -->
+    <div class="page-header">
+        <h1>เลือกเมนูที่ชอบ สั่งตรงถึงหน้าบ้าน</h1>
+        <p>กดปุ่ม "เพิ่ม" เพื่อเลือกรายการอาหาร และกรอกข้อมูลสั่งซื้อได้ทันที</p>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <main class="main-container">
+        
+        <!-- ฝั่งซ้าย: รายการเมนูอาหาร -->
+        <section class="menu-grid">
+            
+            <!-- เมนูที่ 1 -->
+            <div class="menu-item">
+                <img src="https://www.hatyaifocus.com/ckeditor/upload/forums/3/Na/11-17-64%20%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%9E%E0%B8%A3%E0%B8%B4%E0%B8%81%E0%B8%82%E0%B8%B5%E0%B9%89%E0%B8%AB%E0%B8%99%E0%B8%B9%E0%B8%AB%E0%B8%A1%E0%B8%B9%E0%B8%81%E0%B8%B0%E0%B8%97%E0%B8%B0%20%203500/IMG_2532.jpg" alt="ชุดเล็กอิ่มคุ้ม" class="menu-img">
+                <div class="menu-info">
+                    <div class="menu-name">ชุดเล็กอิ่มคุ้ม</div>
+                    <div class="menu-desc">เหมาะสำหรับ 1-2 ท่าน ประกอบด้วยหมูหมัก นุ่ม ละมุน และชุดผักสดสำรอง</div>
+                    <div class="menu-action">
+                        <div class="menu-price">199.-</div>
+                        <button class="btn-add" onclick="addToCart('ชุดเล็กอิ่มคุ้ม', 199)">+ เพิ่ม</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- เมนูที่ 2 -->
+            <div class="menu-item">
+                <img src="https://shopee.co.th/blog/wp-content/uploads/2020/04/Shopee-Blog-%E0%B8%AB%E0%B8%A1%E0%B8%B9%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%97%E0%B8%B0-1.jpg" alt="ชุดใหญ่โคตรฟิน" class="menu-img">
+                <div class="menu-info">
+                    <div class="menu-name">ชุดใหญ่โคตรฟิน</div>
+                    <div class="menu-desc">จัดเต็มสำหรับ 3-4 ท่าน หมูเน้นๆ พร้อมสามชั้นสไลด์ และชุดซีฟู้ดสดๆ</div>
+                    <div class="menu-action">
+                        <div class="menu-price">399.-</div>
+                        <button class="btn-add" onclick="addToCart('ชุดใหญ่โคตรฟิน', 399)">+ เพิ่ม</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- เมนูที่ 3 -->
+            <div class="menu-item">
+                <img src="https://www.hungryfatguy.com/wp-content/uploads/2015/03/DSC_5647.jpg" alt="หมูสามชั้นสไลด์" class="menu-img">
+                <div class="menu-info">
+                    <div class="menu-name">หมูสามชั้นสไลด์ (จานเดี่ยว)</div>
+                    <div class="menu-desc">ทีเด็ดของร้าน! สามชั้นแทรกมันบางกำลังดี ย่างเกรียมๆ คือที่สุด</div>
+                    <div class="menu-action">
+                        <div class="menu-price">499.-</div>
+                        <button class="btn-add" onclick="addToCart('หมูสามชั้นสไลด์', 49)">+ เพิ่ม</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- เมนูที่ 4 -->
+            <div class="menu-item">
+                <img src="https://www.ryoiireview.com/upload/article/201709/1505801101_6e829b9af287299baafe2200cb95add4.jpg" alt="ชีสยืดถ้วยถัง" class="menu-img">
+                <div class="menu-info">
+                    <div class="menu-name">ชีสยืดถ้วยถัง</div>
+                    <div class="menu-desc">ชีสพรีเมียมเข้มข้น หอม มัน วางบนเตาร้อนๆ ยืดได้สะใจคอชีส</div>
+                    <div class="menu-action">
+                        <div class="menu-price">29.-</div>
+                        <button class="btn-add" onclick="addToCart('ชีสยืดถ้วยถัง', 29)">+ เพิ่ม</button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ฝั่งขวา: ตะกร้าสินค้าและฟอร์มสั่งซื้อ -->
+        <aside class="cart-sidebar">
+            <h2>🛒 รายการสั่งซื้อของคุณ</h2>
+            
+            <!-- รายชื่อสินค้าที่ถูกเพิ่ม -->
+            <ul class="cart-items-list" id="cart-items">
+                <!-- เนื้อหาจะถูกเพิ่มด้วย JavaScript -->
+                <li style="color: #aaa; font-size: 14px; text-align: center; padding: 20px 0;">ยังไม่มีสินค้าในตะกร้า</li>
+            </ul>
+
+            <!-- ราคารวม -->
+            <div class="cart-total">
+                <span>ราคารวมทั้งหมด:</span>
+                <span><span id="total-price">0</span> บาท</span>
+            </div>
+
+            <!-- ฟอร์มกรอกข้อมูล -->
+            <div class="order-form">
+                <h3>📋 ข้อมูลจัดส่งและติดต่อ</h3>
+                <form onsubmit="submitOrder(event)">
+                    <div class="form-group">
+                        <input type="text" id="order-name" required placeholder="ชื่อผู้รับสินค้า">
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="order-tel" required placeholder="เบอร์โทรศัพท์ติดต่อ">
+                    </div>
+                    <div class="form-group">
+                        <textarea id="order-address" rows="3" required placeholder="ที่อยู่จัดส่งอย่างละเอียด"></textarea>
+                    </div>
+                    <button type="submit" class="btn-checkout">🚀 ยืนยันการสั่งซื้อเดลิเวอรี่</button>
+                </form>
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- ระบบคำนวณและจัดการตะกร้าสินค้า (JavaScript) -->
+    <script>
+        // สร้างตัวแปรเก็บข้อมูลสินค้าในตะกร้า
+        let cart = [];
+        let total = 0;
+
+        // ฟังก์ชันเพิ่มสินค้าลงตะกร้า
+        function addToCart(name, price) {
+            // เช็คว่าในตะกร้ามีสินค้านี้อยู่แล้วหรือยัง
+            const existingItem = cart.find(item => item.name === name);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name: name, price: price, quantity: 1 });
+            }
+            
+            updateCartUI();
+        }
+
+        // ฟังก์ชันลบสินค้าออกจากตะกร้า
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        // ฟังก์ชันอัปเดตหน้าจอระบบตะกร้า
+        function updateCartUI() {
+            const cartList = document.getElementById('cart-items');
+            const totalPriceElement = document.getElementById('total-price');
+            
+            // ล้างหน้าจอเก่า
+            cartList.innerHTML = '';
+            total = 0;
+
+            if (cart.length === 0) {
+                cartList.innerHTML = '<li style="color: #aaa; font-size: 14px; text-align: center; padding: 20px 0;">ยังไม่มีสินค้าในตะกร้า</li>';
+                totalPriceElement.innerText = '0';
+                return;
+            }
+
+            // วนลูปวาดรายการสินค้าใหม่
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+
+                const li = document.createElement('li');
+                li.className = 'cart-item';
+                li.innerHTML = `
+                    <div>${item.name} x ${item.quantity}</div>
+                    <div>
+                        <span>${itemTotal}.-</span>
+                        <span class="remove-btn" onclick="removeFromCart(${index})">❌</span>
+                    </div>
+                `;
+                cartList.appendChild(li);
+            });
+
+            // อัปเดตราคารวม
+            totalPriceElement.innerText = total;
+        }
+
+        // ฟังก์ชันกดส่งคำสั่งซื้อ
+        function submitOrder(event) {
+            event.preventDefault(); // ป้องกันหน้าเว็บรีเฟรช
+
+            if (cart.length === 0) {
+                alert('⚠️ กรุณาเลือกเมนูอาหารลงตะกร้าก่อนส่งสั่งซื้อครับ!');
+                return;
+            }
+
+            const name = document.getElementById('order-name').value;
+            const tel = document.getElementById('order-tel').value;
+            const address = document.getElementById('order-address').value;
+
+            // แสดงสรุปคำสั่งซื้อให้ลูกค้าเห็น
+            alert(`🎉 สั่งซื้อสำเร็จ!\n\nคุณ: ${name}\nเบอร์โทร: ${tel}\nยอดรวมทั้งหมด: ${total} บาท\n\nทางร้านได้รับออเดอร์เรียบร้อยและกำลังเตรียมจัดส่งความฟินให้ครับ!`);
+            
+            // ล้างตะกร้าและฟอร์มหลังจากสั่งเสร็จ
+            cart = [];
+            updateCartUI();
+            document.getElementById('order-name').value = '';
+            document.getElementById('order-tel').value = '';
+            document.getElementById('order-address').value = '';
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <!-- ข้อ 7: ทำให้เว็บไซต์สามารถรองรับบนมือถือ (Responsive Design) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- ข้อ 5: เปลี่ยนชื่อร้านตรงนี้ได้เลย (ในแท็ก Title) -->
+    <title>โคตรฟิน หมูกระทะพรีเมียม - อร่อยเนื้อนุ่ม น้ำจิ้มรสเด็ด</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- ข้อ 4: ตกแต่งหน้าร้านด้วย CSS สไตล์โมเดิร์น โทนดำ-ส้ม-ทอง ชวนหิว -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        body {
+            background-color: #0f0f0f; /* พื้นหลังมืด ขับให้สีอาหารและสีส้มเด่นขึ้น */
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        /* --------------------------------------
+           NAVBAR 
+        -------------------------------------- */
+        .navbar {
+            background-color: #1a1a1a;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #ff5722;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+        }
+
+        /* ข้อ 5: เปลี่ยนชื่อร้านในส่วน Logo */
+        .logo {
+            color: #ff5722;
+            font-size: 26px;
+            font-weight: 700;
+            text-decoration: none;
+            text-shadow: 0 0 10px rgba(255,87,34,0.3);
+        }
+
+        .logo span { color: #ffb300; }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #ddd;
+            text-decoration: none;
+            font-weight: 400;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: #ff5722; }
+
+        /* --------------------------------------
+           BANNER (ข้อ 5: ปรับเปลี่ยนข้อความบนหน้าเว็บ)
+        -------------------------------------- */
+        .banner {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://img.wongnai.com/p/1920x0/2021/04/17/7d989a8105414006a38c1f256f997170.jpg') no-repeat center center/cover;
+            height: 50vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .banner-content h1 {
+            font-size: 42px;
+            color: #ffb300;
+            margin-bottom: 15px;
+        }
+
+        .banner-content p {
+            font-size: 18px;
+            color: #fff;
+            margin-bottom: 25px;
+        }
+
+        /* --------------------------------------
+           LAYOUT ทั่วไป
+        -------------------------------------- */
+        .container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: #ff5722;
+            margin-bottom: 40px;
+        }
+
+        .section-title span { color: #fff; }
+
+        /* --------------------------------------
+           ข้อ 6: โซนเพิ่มโปรโมชั่น (Promotions)
+        -------------------------------------- */
+        .promo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .promo-card {
+            background: linear-gradient(135deg, #222, #111);
+            border: 1px solid #333;
+            border-left: 5px solid #ffb300;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .promo-badge {
+            background: #ff5722;
+            color: #fff;
+            padding: 3px 10px;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .promo-card h3 { color: #ffb300; margin-bottom: 10px; }
+
+        /* --------------------------------------
+           ข้อ 3: โซนฝังวิดีโอ (Embedded Video)
+        -------------------------------------- */
+        .video-wrapper {
+            max-width: 800px;
+            margin: 0 auto 60px;
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #333;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* อัตราส่วน 16:9 */
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* --------------------------------------
+           โซนฟอร์มต่างๆ (Grid สองฝั่ง)
+        -------------------------------------- */
+        .forms-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .form-box {
+            background: #1a1a1a;
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid #222;
+            box-shadow: 0 10px 3px rgba(0,0,0,0.5);
+        }
+
+        .form-box h2 {
+            font-size: 24px;
+            color: #ff5722;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: #2a2a2a;
+            border: 1px solid #404040;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: #ffb300;
+            outline: none;
+        }
+
+        .btn-submit {
+            background: #ff5722;
+            color: #fff;
+            border: none;
+            padding: 14px 20px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover { background: #e64400; }
+        .btn-member { background: #ffb300; color: #111; }
+        .btn-member:hover { background: #ffa000; }
+
+        /* --------------------------------------
+           ข้อ 7: Media Queries รองรับมือถือจอเล็ก
+        -------------------------------------- */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .banner-content h1 { font-size: 30px; }
+            .forms-grid {
+                grid-template-columns: 1fr; /* ปรับฟอร์มเป็นแถวเดี่ยวแนวตั้งบนมือถือ */
+            }
+            .form-box { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- ข้อ 5: แก้ไขชื่อร้านตรงนี้ -->
+            <a href="#" class="logo">หงัน<span>หมูกระทะ</span></a>
+            <ul class="nav-links">
+                <li><a href="#promo">โปรโมชั่น</a></li>
+                <li><a href="#video">รีวิวร้าน</a></li>
+                <li><a href="#order">สั่งซื้อเดลิเวอรี่</a></li>
+                <li><a href="#register">สมัครสมาชิก</a></li>
+                <li><a href="menu.html">เมนูและสั่งซื้อ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- BANNER (ข้อ 5: แก้ไขข้อความต้อนรับตรงนี้) -->
+    <header class="banner">
+        <div class="banner-content">
+            <h1>"คัดสรรเนื้อชั้นดี ปิ้งย่างบนเตาถ่านหอมๆ"</h1>
+            <p>สัมผัสรสชาติหมูกระทะพรีเมียม วัตถุดิบสดใหม่ น้ำจิ้มทำเองสูตรเด็ดของทางร้าน</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- ข้อ 6: เพิ่มโซนโปรโมชั่น -->
+        <section id="promo" style="margin-bottom: 60px;">
+            <h2 class="section-title">โปรโมชั่นสุดคุ้ม <span>ประจำเดือนนี้</span></h2>
+            <div class="promo-grid">
+                <div class="promo-card">
+                    <span class="promo-badge">HOT</span>
+                    <h3>โปรมาแรง: มา 4 จ่าย 3!</h3>
+                    <p>ชวนก๊วนเพื่อนมาฟินกันให้จุใจ เฉพาะวันจันทร์ - วันพฤหัสบดี เวลา 16.00 - 18.00 น. เท่านั้น</p>
+                </div>
+                <div class="promo-card">
+                    <span class="promo-badge">NEW MEMBER</span>
+                    <h3>สมัครสมาชิกใหม่ ลดทันที 10%</h3>
+                    <p>เพียงสมัครสมาชิกกับทางเว็บไซต์วันนี้ รับส่วนลดสำหรับบิลแรกทันที ไม่จำกัดขั้นต่ำ</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ข้อ 3: ฝังวิดีโอ (เปลี่ยนลิงก์ YouTube ในส่วน src=" " ได้ตามต้องการ) -->
+        <section id="video" style="margin-bottom: 60px;">
+            <h2 class="section-title">บรรยากาศความฟิน <span>(รีวิวจากลูกค้า)</span></h2>
+            <div class="video-wrapper">
+                <div class="video-container">
+                    <!-- ผมใช้ตัวอย่างวิดีโอจาก YouTube คุณสามารถนำ Embed Code ของร้านตัวเองมาเปลี่ยนได้เลย -->
+                    <iframe src="https://youtu.be/WsikY9L2GcQ?si=0LM44N-aDbgJ86O8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- โซนระบบฟอร์ม (แบ่งเป็น 2 ฝั่งซ้ายขวา และจะซ้อนกันอัตโนมัติเมื่อดูในมือถือ) -->
+        <div class="forms-grid">
+            
+            <!-- ข้อ 1: ฟอร์มคำสั่งซื้อเดลิเวอรี่ -->
+            <section id="order" class="form-box">
+                <h2>🛒 ฟอร์มสั่งซื้อเดลิเวอรี่ / สั่งกลับบ้าน</h2>
+                <form action="#" method="POST" onsubmit="alert('บันทึกคำสั่งซื้อเรียบร้อยแล้ว! ขอบคุณที่อุดหนุนครับ'); return false;">
+                    <div class="form-group">
+                        <label for="customer-name">ชื่อผู้รับสินค้า:</label>
+                        <input type="text" id="customer-name" required placeholder="กรุณากรอกชื่อของคุณ">
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-tel">เบอร์โทรศัพท์ติดต่อ:</label>
+                        <input type="tel" id="customer-tel" required placeholder="เช่น 08XXXXXXXX">
+                    </div>
+                    <div class="form-group">
+                        <label for="set-select">เลือกชุดหมูกระทะ:</label>
+                        <select id="set-select">
+                            <option value="199">ชุดเล็กอิ่มคุ้ม - 199 บาท</option>
+                            <option value="299">ชุดกลางจัดเต็ม - 299 บาท</option>
+                            <option value="499">ชุดใหญ่โคตรฟิน + ซีฟู้ด - 499 บาท</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="order-qty">จำนวน (ชุด):</label>
+                        <input type="number" id="order-qty" value="1" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">ที่อยู่สำหรับจัดส่ง (หรือระบุว่า รับที่หน้าร้าน):</label>
+                        <textarea id="address" rows="3" required placeholder="กรอกที่อยู่จัดส่งอย่างละเอียด หรือพิมพ์ว่า 'รับเองที่ร้าน'"></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">ยืนยันการสั่งซื้อ</button>
+                </form>
+            </section>
+
+            <!-- ข้อ 2: ฟอร์มสมัครสมาชิก -->
+            <section id="register" class="form-box">
+                <h2>🔥 ฟอร์มสมัครสมาชิก (รับสิทธิพิเศษ)</h2>
+                <form action="#" method="POST" onsubmit="alert('สมัครสมาชิกสำเร็จ! ยินดีต้อนรับสู่ครอบครัวคนรักหมูกระทะครับ'); return false;">
+                    <div class="form-group">
+                        <label for="reg-name">ชื่อ-นามสกุล:</label>
+                        <input type="text" id="reg-name" required placeholder="เช่น นายรักดี กินหมูกระทะ">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-phone">เบอร์โทรศัพท์ (ใช้เป็น ID ล็อกอิน):</label>
+                        <input type="tel" id="reg-phone" required placeholder="กรอกเบอร์โทรศัพท์">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">อีเมล (ถ้ามี):</label>
+                        <input type="email" id="reg-email" placeholder="example@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password">รหัสผ่าน:</label>
+                        <input type="password" id="reg-password" required placeholder="กำหนดรหัสผ่านอย่างน้อย 6 ตัวอักษร">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-birth">วัน/เดือน/ปีเกิด (เพื่อรับโปรโมชั่นวันเกิด):</label>
+                        <input type="date" id="reg-birth">
+                    </div>
+                    <button type="submit" class="btn-submit btn-member">ลงทะเบียนสมัครสมาชิก</button>
+                </form>
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
